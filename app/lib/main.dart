@@ -5,7 +5,13 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 
 // Dirección del servidor Java. En el navegador del mismo PC vale localhost.
 // En el emulador Android el PC se ve como 10.0.2.2: ws://10.0.2.2:8080
-const String servidor = 'ws://localhost:8080';
+// La dirección se elige AL COMPILAR con --dart-define=SERVIDOR=...
+// (por ejemplo wss://udit-chat-demo.onrender.com). Sin ese parámetro se usa
+// el servidor local: el mismo código sirve para local y para la nube.
+const String servidor = String.fromEnvironment(
+  'SERVIDOR',
+  defaultValue: 'ws://localhost:8080',
+);
 
 // La misma conversación que usa la página prueba-websocket.html.
 const String conversacion = 'con-general';
